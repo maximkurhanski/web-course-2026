@@ -13,7 +13,7 @@ function generateSecretNumber() {
     let digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
     let code = "";
     
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
         let randomIndex = Math.floor(Math.random() * digits.length);
         code += digits[randomIndex];
         digits.splice(randomIndex, 1);
@@ -23,14 +23,14 @@ function generateSecretNumber() {
 }
 
 function validateInput(input) {
-    if (input.length !== 4) {
-        return "Введите ровно 4 цифры.";
+    if (input.length !== 6) {
+        return "Введите ровно 6 цифры.";
     }
-    if (!/^\d{4}$/.test(input)) {
+    if (!/^\d{6}$/.test(input)) {
         return "Разрешены только цифры.";
     }
     let uniqueDigits = new Set(input);
-    if (uniqueDigits.size !== 4) {
+    if (uniqueDigits.size !== 6) {
         return "Все цифры должны быть уникальными.";
     }
     return "";
@@ -40,7 +40,7 @@ function countBullsAndCows(secret, guess) {
     let bulls = 0;
     let cows = 0;
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
         if (guess[i] === secret[i]) {
             bulls++;
         } else if (secret.includes(guess[i])) {
@@ -100,10 +100,10 @@ function handleCheck() {
         bulls: result.bulls,
         cows: result.cows
     });
-    if (result.bulls === 4) {
+    if (result.bulls === 6) {
         isGameOver = true;
         errorMessage.style.color = "green";
-        errorMessage.textContent = `Победа! Угадано за ${attemptsHistory.length} попыток.`;
+        errorMessage.textContent = `Победа! Угадано за ${attemptsHistory.length} попыток. Загаданное число было ${secretCode}`;
     }
 
     userInput.value = "";

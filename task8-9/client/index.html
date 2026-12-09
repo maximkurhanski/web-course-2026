@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Учёт доходов и расходов</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./main.js"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Доходы и расходы</h1>
+            <button type="button" id="theme-button" aria-pressed="false">Тёмная тема</button>
+        </header>
+
+        <p id="error-message" role="alert" hidden></p>
+
+        <section class="forms" aria-label="Ввод данных">
+            <form class="panel" id="transaction-form">
+                <h2 id="transaction-heading">Новая операция</h2>
+                <div class="fields">
+                    <label>Сумма <input name="amount" type="number" min="0" step="any" required></label>
+                    <label>Дата <input name="date" type="date" required></label>
+                    <label>Тип
+                        <select name="type">
+                            <option value="expense">Расход</option>
+                            <option value="income">Доход</option>
+                        </select>
+                    </label>
+                    <label>Категория <select name="category_id" required></select></label>
+                    <label class="wide">Комментарий <input name="comment" type="text"></label>
+                </div>
+                <div class="actions">
+                    <button class="primary" type="submit" id="transaction-submit">Добавить операцию</button>
+                    <button type="button" id="cancel-edit" hidden>Отменить правку</button>
+                </div>
+            </form>
+
+            <form class="panel" id="category-form">
+                <h2>Новая категория</h2>
+                <label>Название <input name="name" type="text" required></label>
+                <label>Тип
+                    <select name="type">
+                        <option value="expense">Расход</option>
+                        <option value="income">Доход</option>
+                    </select>
+                </label>
+                <button class="primary" type="submit">Добавить категорию</button>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="transactions-heading">
+            <h2 id="transactions-heading">Операции</h2>
+
+            <form id="filter-form" class="filters" aria-label="Фильтры операций">
+                <label>Категория <select name="category_id"></select></label>
+                <label>Тип
+                    <select name="type">
+                        <option value="">Все типы</option>
+                        <option value="income">Доходы</option>
+                        <option value="expense">Расходы</option>
+                    </select>
+                </label>
+                <label>С <input name="from" type="date"></label>
+                <label>По <input name="to" type="date"></label>
+                <div class="actions">
+                    <button type="submit">Применить</button>
+                    <button type="button" id="reset-filters">Сбросить</button>
+                </div>
+            </form>
+
+            <dl class="summary" aria-label="Сводка по выбранным операциям">
+                <div><dt>Доходы</dt><dd class="income" id="total-income">0</dd></div>
+                <div><dt>Расходы</dt><dd class="expense" id="total-expense">0</dd></div>
+                <div><dt>Баланс</dt><dd id="balance">0</dd></div>
+            </dl>
+
+            <p id="empty-message" role="status">Загрузка операций…</p>
+            <div class="table-wrap" id="table-wrap" hidden>
+                <table>
+                    <thead>
+                        <tr><th>Дата</th><th>Категория</th><th>Комментарий</th><th>Сумма</th><th>Действия</th></tr>
+                    </thead>
+                    <tbody id="transaction-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

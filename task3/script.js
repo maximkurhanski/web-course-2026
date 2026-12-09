@@ -18,7 +18,7 @@ function render() {
   list.innerHTML = '';
 
   visible.map(createTaskElement).forEach(el => list.appendChild(el));
-
+  
   const done = tasks.filter(t => t.completed).length;
   counter.textContent = `Осталось: ${tasks.length - done}, Выполнено: ${done}`;
 }
