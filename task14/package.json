@@ -1,0 +1,16 @@
+{
+  "name": "task14-bulls-and-cows",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": ["game-logic.js"]
+  },
+  "devDependencies": {
+    "jest": "30.5.2"
+  }
+}
