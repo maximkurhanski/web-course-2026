@@ -14,6 +14,21 @@ export default function Dashboard() {
   const [draft, setDraft] = useState(emptyFilters);
   const [result, setResult] = useState({ loading: true, rows: [], error: '' });
 
+  const [message, setMessage] = useState('');
+
+  async function findCategory(event) {
+    event.preventDefault();
+    const id = new FormData(event.currentTarget).get('id');
+    setMessage(null);
+
+    try {
+      const category = await api.category(id);
+      setMessage(category.name);
+    } catch (error) {
+      setMessage(error.message);
+    }
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     api.categories(controller.signal).then(setCategories).catch((error) => {
@@ -57,6 +72,15 @@ export default function Dashboard() {
 
       <section className="panel ledger" aria-labelledby="transactions-heading">
         <h2 id="transactions-heading">Операции</h2>
+        <form onSubmit={findCategory}>
+          <label>
+            ID категории
+            <input name="id" type="number" min="1" required />
+          </label>
+        <button type="submit" disabled={message === null}>Найти</button>
+        </form>
+
+        <p role="status">{message ?? 'Поиск'}</p>
         <form className="filters" onSubmit={(event) => {
           event.preventDefault();
           setFilters({ ...draft });

@@ -132,8 +132,25 @@ function createTransactionsController(transactionsModel, categoriesModel) {
             return res.status(500).json({ error: 'Не удалось удалить операцию' });
         }
     }
+    
+    function getTransactionbyid(req, res) {
+        try{
+            if (!isValidId(req.params.id)) {
+                return res.status(400).json({ error: 'Некорректный ID операции' });
+            }
+            const {id} = req.params;
 
-    return { getTransactions, createTransaction, updateTransaction, deleteTransaction };
+            const transaction = transactionsModel.getbyid(id);
+            return res.status(200).json(transaction)
+        }
+        catch(error){
+            console.error('Ошибка при нахождении операции:', error);
+            return res.status(500).json({ error: 'Не удалось найти операцию' });
+        }
+    }
+
+    
+    return { getTransactions, createTransaction, updateTransaction, deleteTransaction, getTransactionbyid };
 }
 
 module.exports = createTransactionsController;

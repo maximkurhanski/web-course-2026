@@ -23,6 +23,7 @@ function startServer() {
     app.get('/transactions', transactionsController.getTransactions);
     app.put('/transactions/:id', transactionsController.updateTransaction);
     app.delete('/transactions/:id', transactionsController.deleteTransaction);
+    app.get('/api/transactions/:id', transactionsController.getTransactionbyid);
 
     app.listen(port).once('listening', () => {
         console.log(`Сервер запущен на http://localhost:${port}`);

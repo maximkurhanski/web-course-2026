@@ -16,6 +16,7 @@ async function request(path, { method = 'GET', body, signal } = {}) {
 
 export const api = {
   categories: (signal) => request('categories', { signal }),
+  category: (id) => request(`categories/${encodeURIComponent(id)}`),
   createCategory: (body) => request('categories', { method: 'POST', body }),
   transactions(filters, signal) {
     const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));

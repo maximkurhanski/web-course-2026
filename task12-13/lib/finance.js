@@ -50,6 +50,13 @@ export async function getTransaction(id) {
   return transaction;
 }
 
+export async function getcategoriesbyid(id){
+  const db = await getDb();
+  const [category] = await db.all('SELECT id, name, type FROM categories WHERE id = ?', [id]);
+  return category
+}
+
+
 async function requireCategory(db, categoryId) {
   const [category] = await db.all('SELECT id FROM categories WHERE id = ?', [categoryId]);
   if (!category) throw new ApiError(400, 'Категория не найдена.');

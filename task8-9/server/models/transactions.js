@@ -65,7 +65,11 @@ function createTransactionsModel(db) {
         return result.changes > 0;
     }
 
-    return { findAll, create, update, remove };
+    function getbyid(id){
+        return db.prepare('SELECT * FROM transactions WHERE id = ?').get(id)
+    }
+
+    return { findAll, create, update, remove, getbyid };
 }
 
 module.exports = createTransactionsModel;

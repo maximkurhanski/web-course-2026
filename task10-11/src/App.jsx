@@ -3,6 +3,7 @@ import Filters from './components/Filters.jsx';
 import Stats from './components/Stats.jsx';
 import TodoForm from './components/TodoForm.jsx';
 import TodoList from './components/TodoList.jsx';
+import TaskImage from './components/imagear.jsx';
 import { getVisibleTasks } from './tasks.js';
 import { loadTasks, saveTasks } from './storage.js';
 
@@ -50,6 +51,7 @@ export default function App() {
     <main className="app">
       <header className="app-header">
         <h1>Список задач</h1>
+        <TaskImage />
         <Stats total={tasks.length} completed={completedCount} />
       </header>
 
