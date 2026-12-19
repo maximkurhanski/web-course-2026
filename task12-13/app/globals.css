@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #24292c;
+  background: #f5f4ee;
+  font-synthesis: none;
+  --surface: #fffefa;
+  --muted: #585f60;
+  --line: #dfdfd5;
+  --primary: #2a4338;
+  --income: #1d6645;
+  --expense: #942f3b;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+a { color: inherit; text-decoration: none; }
+button, select, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+:focus-visible { outline: 3px solid #47755f; outline-offset: 3px; }
+h1, h2, p, dl, dd { margin: 0; }
+
+.shell { max-width: 1060px; margin-inline: auto; padding-inline: 24px; }
+
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.site-header__inner, .site-header nav, .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.site-header__inner { min-height: 69px; justify-content: space-between; padding-block: 10px; }
+.site-header nav > a:first-child { padding: 8px; color: var(--muted); font-weight: 550; }
+.site-header nav > a:first-child:hover { color: var(--primary); text-decoration: underline; }
+.brand { color: var(--primary); font-weight: 760; font-size: 1.24rem; letter-spacing: -.045em; }
+
+.main-content { padding-block: 45px 60px; }
+.page-heading { margin-bottom: 26px; }
+h1 { font-size: clamp(2.15rem, 5vw, 3.35rem); line-height: 1.03; letter-spacing: -.052em; }
+h2 { font-size: 1.25rem; letter-spacing: -.024em; }
+
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.button--primary { background: var(--primary); color: #fff; }
+.button--primary:hover:not(:disabled) { background: #193228; }
+.button--secondary { border-color: #9fb6a5; color: var(--primary); background: #f0f5ef; }
+.button--secondary:hover:not(:disabled) { background: #e8f0e5; }
+.button--plain { border-color: var(--line); background: var(--surface); color: var(--muted); }
+.button--plain:hover { background: #f3f3eb; }
+.button--danger { border-color: #e4c4ca; background: #fff6f6; color: var(--expense); }
+.button--danger:hover:not(:disabled) { background: #f9eaea; }
+
+.totals { display: grid; grid-template-columns: 1.24fr 1fr 1fr; gap: 12px; margin-bottom: 23px; }
+.totals > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 18px 20px;
+}
+.totals > .totals__balance { color: #fff; background: #30493d; border-color: #30493d; }
+.totals dt { color: var(--muted); font-size: .86rem; }
+.totals__balance dt { color: #e0ebe0; }
+.totals dd, .detail__amount {
+  margin-top: 6px;
+  font-size: clamp(1.25rem, 3vw, 2.2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.is-income { color: var(--income); }
+.is-expense, .error { color: var(--expense); }
+
+.panel { border: 1px solid var(--line); border-radius: 17px; background: var(--surface); padding: 22px; }
+.ledger h2 { margin-bottom: 15px; }
+.filters { display: grid; grid-template-columns: .8fr 1.2fr 1fr 1fr auto; gap: 10px; align-items: end; }
+label { display: grid; gap: 5px; font-size: .86rem; font-weight: 600; }
+select, input, textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid #cecec3;
+  background: #fff;
+  color: #282b2a;
+  padding: 8px 10px;
+}
+textarea { resize: vertical; }
+.filters .actions { gap: 6px; }
+
+.message, .error { font-size: .92rem; }
+.message { color: var(--muted); }
+.ledger .message, .ledger .error { margin-top: 22px; }
+.transaction-list { list-style: none; padding: 0; margin: 18px 0 0; }
+.transaction-row {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 150px minmax(110px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 13px 2px;
+}
+.transaction-row:hover { background: #f6f7f0; }
+.transaction-row > :last-child { text-align: right; overflow-wrap: anywhere; }
+.operation-type, .operation-copy > span, .transaction-row time { font-size: .82rem; color: var(--muted); }
+.operation-type { justify-self: start; border-radius: 6px; background: #eeeee7; padding: 4px 7px; }
+.operation-copy { display: grid; gap: 3px; overflow-wrap: anywhere; }
+
+.editor-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+.editor-grid--single { grid-template-columns: minmax(0, 650px); }
+.editor { display: grid; gap: 15px; }
+.editor > .button { justify-self: start; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.back-link { display: inline-block; margin-bottom: 12px; font-size: .93rem; color: var(--primary); }
+.back-link:hover { text-decoration: underline; }
+.detail { max-width: 650px; }
+.detail__type { color: var(--muted); font-size: .94rem; }
+.detail__amount { font-size: clamp(2rem, 6vw, 3.4rem); }
+.detail__fields { display: grid; gap: 11px; margin-block: 20px; }
+.detail__fields > div { border-top: 1px solid var(--line); padding-top: 10px; }
+.detail__fields dt { color: var(--muted); font-size: .87rem; }
+.detail__fields dd { margin-top: 3px; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+@media (max-width: 900px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 610px) {
+  .shell { padding-inline: 12px; }
+  .main-content { padding-top: 28px; }
+  .totals { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .totals > div { padding: 12px; }
+  .totals__balance { grid-column: 1 / -1; }
+  .panel { padding: 14px; }
+  .transaction-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; }
+  .operation-copy { grid-row: 2; }
+  .transaction-row time { grid-row: 2; text-align: right; }
+  .editor-grid { grid-template-columns: minmax(0, 1fr); }
+}
